@@ -1,0 +1,12 @@
+<!-- Four videos, one lit: only what you came for. Drawn on a 16 by 16 grid, so
+     every edge falls on a whole pixel at 16, 32, 48 and 128. After an edit, run:
+     bun tools/draw-icons.js -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect width="16" height="16" rx="4" fill="#229286"/>
+  <rect x="3" y="3" width="4" height="4" rx="1" fill="#ffffff"/>
+  <g fill="#ffffff" fill-opacity="0.3">
+    <rect x="9" y="3" width="4" height="4" rx="1"/>
+    <rect x="3" y="9" width="4" height="4" rx="1"/>
+    <rect x="9" y="9" width="4" height="4" rx="1"/>
+  </g>
+</svg>

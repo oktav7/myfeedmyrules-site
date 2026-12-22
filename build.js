@@ -45,7 +45,8 @@ for (const name of readdirSync(join(here, 'src'), { recursive: true })) {
   writeFileSync(join(out, name), page);
 }
 mkdirSync(join(out, 'img'), { recursive: true });
-for (const size of [32, 128]) cpSync(join(here, site.extension, `icons/icon-${size}.png`), join(out, `img/icon-${size}.png`));
+cpSync(join(here, site.extension, 'icons/icon-32.png'), join(out, 'img/icon-32.png'));
+cpSync(join(here, site.extension, '../tools/icon.svg'), join(out, 'img/icon.svg'));
 writeFileSync(join(out, '.nojekyll'), '');
 if (site.domain) writeFileSync(join(out, 'CNAME'), site.domain + '\n');
 
