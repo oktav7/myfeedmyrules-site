@@ -1,0 +1,10 @@
+# The website
+
+One page that says what the extension does and sends people to the store, with a privacy page and a terms page. No cookies, no trackers, nothing loaded from other servers.
+
+- `site.config.js`: the name, the addresses, the email. Change it there, never in the pages.
+- `src/`: the pages. `build.js` fills in the facts and writes `docs/`, which GitHub Pages serves.
+- Build: `~/.bun/bin/bun build.js`. With the link-preview image too: `--images`. `--strict` stops when something is missing or does not match the extension.
+- Look at it: `cd docs && python3 -m http.server 8791 --bind 127.0.0.1`, then http://127.0.0.1:8791
+
+`/privacy/` is the address in the store listing: it must never move. A push to `main` publishes, so every push needs Ed's go.

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Blocker: only what you came for on YouTube</title>
+  <meta name="description" content="A Chrome extension that hides YouTube's home feed, Shorts, suggested videos and comments. Search and your own lists stay. Free to install, no sign-up.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="YouTube Blocker: only what you came for on YouTube">
+  <meta property="og:description" content="Hides the home feed, Shorts, suggested videos and comments. Search and your own lists stay.">
+  <meta property="og:type" content="website">
+  
+  <meta name="theme-color" content="#0e4a45">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#ffffff, #0b2422); --ink: light-dark(#10302d, #e6f2f0); --quiet: light-dark(#4b6663, #9dbab6);
+      --line: light-dark(#d3e2df, #21443f); --field: #0e4a45; --lit: #ffc66b; --teal: light-dark(#1b7068, #7fd0c6);
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    .band { padding: clamp(48px, 7vw, 96px) max(5vw, 20px); }
+    .inner { max-width: 1120px; margin: 0 auto; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 700; }
+    h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 0.7em; }
+    h3 { font-size: 20px; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--lit); outline-offset: 3px; border-radius: 6px; }
+
+    /* First screen */
+    .top { background: var(--field); color: #fff; padding-top: 22px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(36px, 6vw, 72px); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 19px; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; }
+    nav { display: flex; gap: 22px; font-size: 15px; }
+    nav a { text-decoration: none; padding: 10px 0; }
+    nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+    .lede { font-size: 20px; line-height: 1.45; margin: 22px 0 28px; color: #d8ebe8; }
+    .cta { display: inline-block; padding: 15px 26px; border-radius: 12px; background: var(--lit); color: #2b1c00; font-weight: 700; font-size: 18px; text-decoration: none; }
+    .cta:hover { background: #ffd58f; }
+    .cta.off { background: none; color: #fff; border: 1.5px solid #7fb3ad; font-weight: 600; }
+    .small { font-size: 15px; margin-top: 14px; color: #bcd9d5; }
+
+    /* The drawn page: a video site before and after. The switch works. */
+    .demo { background: #fff; color: #10302d; border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 20, 18, 0.45); overflow: hidden; }
+    .bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e2ebe9; }
+    .bar i { width: 22px; height: 22px; border-radius: 6px; background: #c9d6d4; flex: none; }
+    .bar .find { flex: 1; height: 30px; border: 1px solid #c9d6d4; border-radius: 15px; padding: 0 14px; font-size: 13px; line-height: 28px; color: #4b6663; white-space: nowrap; overflow: hidden; }
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) 31%; gap: 14px; padding: 16px; }
+    .player { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #ffc66b; }
+    .player svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .title { font-weight: 650; font-size: 15px; margin-top: 10px; }
+    .by { font-size: 13px; color: #4b6663; }
+    .noise { transition: opacity 0.35s, filter 0.35s; }
+    .side { display: grid; gap: 9px; align-content: start; }
+    .side div { display: grid; grid-template-columns: 46% 1fr; gap: 8px; font-size: 11.5px; line-height: 1.25; font-weight: 600; }
+    .side b, .shorts b { display: block; border-radius: 6px; }
+    .side b { aspect-ratio: 16 / 9; }
+    .shorts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+    .shorts b { aspect-ratio: 4 / 5; }
+    .comments { margin-top: 12px; display: grid; gap: 7px; font-size: 12px; color: #4b6663; }
+    .demo:has(input:checked) .noise { opacity: 0; filter: blur(3px); }
+    .flip { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; background: #eef5f4; cursor: pointer; font-weight: 600; font-size: 16px; }
+    .flip input { position: absolute; opacity: 0; }
+    .flip span { flex: none; width: 58px; height: 32px; border-radius: 16px; background: #93a8a5; position: relative; transition: background 0.2s; }
+    .flip span::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+    .flip input:checked + span { background: #1b7068; }
+    .flip input:checked + span::after { transform: translateX(26px); }
+    .flip:has(input:focus-visible) { outline: 3px solid var(--lit); outline-offset: -3px; }
+
+    /* Lists */
+    .two { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(32px, 6vw, 88px); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 13px 0; border-top: 1px solid var(--line); }
+    li:last-child { border-bottom: 1px solid var(--line); }
+    li b { font-weight: 650; }
+    li span { color: var(--quiet); }
+    .two h3 { margin-bottom: 16px; font-size: 22px; }
+
+    /* Price */
+    .price { background: light-dark(#eef5f4, #102f2c); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; }
+    .steps > div { padding: 30px 28px 32px; }
+    .steps div:nth-child(1) { background: #cfe6e2; color: #10302d; }
+    .steps div:nth-child(2) { background: #8cc7bf; color: #0b2b28; }
+    .steps div:nth-child(3) { background: var(--field); color: #fff; }
+    .steps strong { display: block; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 12px; }
+    .steps .cta { margin-top: 20px; font-size: 16px; padding: 12px 20px; }
+    .after { margin-top: 20px; color: var(--quiet); max-width: 70ch; }
+
+    .plain { max-width: 720px; }
+    .plain p + p { margin-top: 1em; }
+    details { border-top: 1px solid var(--line); padding: 4px 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 650; padding: 13px 0; }
+    details p { padding: 0 0 16px; color: var(--quiet); max-width: 68ch; }
+    footer { background: var(--field); color: #d8ebe8; font-size: 15px; }
+    footer .band { padding-block: 36px; }
+    footer p + p { margin-top: 10px; color: #a9ccc7; font-size: 14px; }
+
+    @media (max-width: 900px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { nav a:first-child { display: none; } .shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shorts b:nth-child(n + 5) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="band top">
+    <div class="inner">
+      <header>
+        <a class="brand" href="/"><img src="/img/icon-128.png" width="34" height="34" alt="">YouTube Blocker</a>
+        <nav aria-label="Page"><a href="#hides">What it hides</a><a href="#price">Price</a><a href="#questions">Questions</a></nav>
+      </header>
+      <div class="hero">
+        <div>
+          <h1>Open YouTube. See only what you came for.</h1>
+          <p class="lede">YouTube Blocker hides the home feed, Shorts, suggested videos and comments. Search and your own lists stay.</p>
+          <span class="cta off">Coming soon to the Chrome Web Store</span>
+          <p class="small">Everything is free for a week, then for an hour a day. No sign-up, no card.</p>
+        </div>
+        <div class="demo">
+          <div class="bar"><i></i><div class="find">how to fix a bike puncture</div><i style="border-radius:50%"></i></div>
+          <div class="stage" role="img" aria-label="A drawn video page. With the switch on, only the search box, the video and its title are left.">
+            <div>
+              <div class="player">
+                <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="320" height="180" fill="#ffd890"/><circle cx="252" cy="44" r="24" fill="#fff3d6"/>
+                  <path d="M0 132 Q80 104 160 124 T320 112 V180 H0Z" fill="#4fa79d"/><path d="M0 152 Q110 132 210 148 T320 142 V180 H0Z" fill="#1b7068"/>
+                  <g fill="none" stroke="#10302d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="112" cy="128" r="29"/><circle cx="206" cy="128" r="29"/><path d="M112 128 L138 84 H186 L206 128 M138 84 L160 128 L186 84 M112 128 H160 M132 74 H146 M186 84 L182 70 H196"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="title">Fix a bike puncture in five minutes</div>
+              <div class="by">The video you searched for</div>
+              <div class="comments noise"><div>1,204 comments</div><div>First!!</div><div>who is watching this in 2026</div></div>
+            </div>
+            <div class="side noise">
+              <div><b style="background:#e4572e"></b>You won't BELIEVE this bike</div><div><b style="background:#7b4bd1"></b>I ate only toast for 30 days</div>
+              <div><b style="background:#2f7de1"></b>Top 10 plane landings</div><div><b style="background:#d9a400"></b>He said WHAT?</div><div><b style="background:#c2387b"></b>Satisfying sand, 3 hours</div>
+            </div>
+            <div class="shorts noise"><b style="background:#e4572e"></b><b style="background:#f2a33a"></b><b style="background:#2f7de1"></b><b style="background:#c2387b"></b><b style="background:#7b4bd1"></b><b style="background:#3c9a5f"></b></div>
+          </div>
+          <label class="flip">Hide distractions<input type="checkbox" role="switch" id="flip"><span></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="hides">
+    <div class="inner two">
+      <div>
+        <h2>What it hides</h2>
+        <ul>
+          <li><b>The home feed.</b> <span>YouTube opens on the search box.</span></li>
+          <li><b>Shorts, everywhere.</b> <span>A link to one opens as a normal video.</span></li>
+          <li><b>Suggested videos and end screens.</b> <span>Beside the video, under it and over its last seconds.</span></li>
+          <li><b>Autoplay.</b> <span>When the video ends, it ends. Your own playlists play on.</span></li>
+          <li><b>Comments.</b></li>
+          <li><b>The Subscriptions feed, Explore and Trending.</b></li>
+          <li><b>Extra shelves in search results.</b> <span>Such as "People also watched".</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>What stays</h2>
+        <ul>
+          <li><b>Search</b> <span>and its results.</span></li>
+          <li><b>Your lists:</b> <span>History, Playlists, Watch later, Liked videos.</span></li>
+          <li><b>The video you opened,</b> <span>with its title, channel and description.</span></li>
+          <li><b>Channel pages,</b> <span>without their Shorts.</span></li>
+          <li><b>Your choice.</b> <span>Each hidden part has its own switch, and YouTube follows at once.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band price" id="price">
+    <div class="inner">
+      <h2>Try it first. Pay only if it helps.</h2>
+      <div class="steps">
+        <div>The first week<strong>Free, all day</strong><p>Everything works from the moment you add it. Nothing to fill in.</p></div>
+        <div>After that<strong>Free, an hour a day</strong><p>Still everything, for your first hour of YouTube each day, for as long as you like.</p></div>
+        <div>All day, every day<strong>US$3.99 a month</strong><p>Or US$29 a year. Cancel any time. One key works on up to five browsers.</p></div>
+      </div>
+      <p class="after">The hour counts only while YouTube is on your screen. When it is used up, YouTube looks the way it usually does until midnight. Prices are in US dollars; tax is added at checkout where it applies.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="inner plain">
+      <h2>Privacy, plainly</h2>
+      <p>YouTube Blocker does not know what you watch or search for, because it never sends that anywhere. There is no account, no ads and no tracking.</p>
+      <p>If you subscribe, the extension checks your license key once a day with Polar, the company that sells the subscription for us. That is all it ever sends. The <a href="/privacy/">privacy policy</a> is one short page.</p>
+    </div>
+  </div>
+
+  <div class="band" id="questions" style="padding-top:0">
+    <div class="inner plain">
+      <h2>Questions</h2>
+      <details><summary>Does it block ads?</summary><p>No. Ads stay as YouTube shows them. This is about what YouTube suggests, not about how creators are paid.</p></details>
+      <details><summary>I paid. Where do I put my key?</summary><p>Copy the key from the page you see after paying, or from the email. Click YouTube Blocker in the Chrome toolbar, press "I have a key", paste it and press Unlock.</p></details>
+      <details><summary>Does it work on my other computers?</summary><p>Yes, on up to five browsers with one key. If Chrome sync is on, your key and your switches follow you by themselves.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Not yet. It works in Chrome on a computer, and in other browsers that take Chrome extensions, such as Edge and Brave.</p></details>
+      <details><summary>How do I cancel?</summary><p>Click YouTube Blocker in the toolbar, then Manage subscription. It stays on until the end of the time you paid for. After that you still have the free hour a day.</p></details>
+      <details><summary>Can I get my money back?</summary><p>Yes, within 14 days of a payment. Write to us and we refund it.</p></details>
+      <details><summary>Something that should be hidden is showing.</summary><p>YouTube changes its pages without notice. Tell us and we fix it.</p></details>
+    </div>
+  </div>
+
+  <footer>
+    <div class="band"><div class="inner">
+      <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a></p>
+      <p>YouTube is a trademark of Google LLC. YouTube Blocker is an independent product, not made or endorsed by Google.</p>
+    </div></div>
+  </footer>
+  <script>
+    // Shows the crowded page for a moment, then flips the switch once. After that it is the reader's.
+    const flip = document.getElementById('flip');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) flip.checked = true;
+    else {
+      const timer = setTimeout(() => { flip.checked = true; }, 1800);
+      flip.addEventListener('change', () => clearTimeout(timer));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms · {{name}}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light dark; --page: light-dark(#ffffff, #0b2422); --ink: light-dark(#10302d, #e6f2f0); --quiet: light-dark(#4b6663, #9dbab6); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { background: #0e4a45; padding: 20px max(5vw, 20px); }
+    header a { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; color: #fff; font-weight: 650; font-size: 19px; text-decoration: none; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+    h1 { font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.6em; }
+    h2 { font-size: 21px; line-height: 1.25; margin: 2em 0 0.4em; }
+    p, ul { margin: 0 0 1em; } li + li { margin-top: 0.4em; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .quiet { color: var(--quiet); }
+  </style>
+</head>
+<body>
+  <header><a href="/"><img src="/img/icon-128.png" width="34" height="34" alt="">{{name}}</a></header>
+  <main>
+    <h1>Terms</h1>
+    <p>Short, because the product is small.</p>
+
+    <h2>What you get</h2>
+    <p>{{name}} is a browser extension that hides parts of www.youtube.com. Everything is free for the first week, and after that for one hour a day. A subscription takes away the daily limit, on up to five browsers, for you.</p>
+
+    <h2>Paying</h2>
+    <p>The subscription costs {{month}} a month or {{year}} a year, in US dollars. Tax is added where it applies. It renews by itself until you cancel. Polar Software, Inc. is the seller and takes the payment, and <a href="https://polar.sh/legal/checkout-buyer-terms">its terms for customers</a> apply to it as well. If the price changes, you hear about it before you pay the new one.</p>
+
+    <h2>Cancelling</h2>
+    <p>Cancel any time: click {{name}} in the toolbar, then Manage subscription. It stays on until the end of the time you paid for.</p>
+
+    <h2>Refunds</h2>
+    <p>Not happy? Write to us within {{refundDays}} days of a payment and we refund it in full. Any rights the law gives you come on top of that.</p>
+
+    <h2>What we cannot promise</h2>
+    <p>YouTube changes its pages without notice, so now and then something may show that should be hidden, until we have fixed it. The extension is provided as it is. As far as the law allows, we are not liable for more than you paid in the last twelve months.</p>
+
+    <h2>Fair use</h2>
+    <p>The key is for one person. A key that is shared publicly may be switched off.</p>
+
+    <h2>Who we are not</h2>
+    <p>YouTube is a trademark of Google LLC. {{name}} is an independent product, not made or endorsed by Google.</p>
+    <p class="quiet">Last updated {{updated}}<!--if email--> · <a href="mailto:{{email}}">{{email}}</a><!--end--></p>
+  </main>
+</body>
+</html>

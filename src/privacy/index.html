@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · {{name}}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light dark; --page: light-dark(#ffffff, #0b2422); --ink: light-dark(#10302d, #e6f2f0); --quiet: light-dark(#4b6663, #9dbab6); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { background: #0e4a45; padding: 20px max(5vw, 20px); }
+    header a { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; color: #fff; font-weight: 650; font-size: 19px; text-decoration: none; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+    h1 { font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.6em; }
+    h2 { font-size: 21px; line-height: 1.25; margin: 2em 0 0.4em; }
+    p, ul { margin: 0 0 1em; } li + li { margin-top: 0.4em; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .quiet { color: var(--quiet); }
+  </style>
+</head>
+<body>
+  <header><a href="/"><img src="/img/icon-128.png" width="34" height="34" alt="">{{name}}</a></header>
+  <main>
+    <h1>Privacy policy</h1>
+    <p>{{name}} is a browser extension that hides parts of YouTube. It has no account, no ads and no tracking, and it never learns what you watch or search for. This page is everything it does with data.</p>
+
+    <h2>What stays in your browser</h2>
+    <ul>
+      <li>Which switches you turned on or off.</li>
+      <li>The day you first used it, and how many minutes of today's free hour are used. Only the number of minutes, never what was on the screen.</li>
+      <li>Which of its messages you have closed.</li>
+      <li>Your license key, if you subscribe.</li>
+    </ul>
+    <p>The switches, the first day and the key are kept in Chrome's sync storage. If Chrome sync is on, Google carries them to your other computers, as it does with your bookmarks. We cannot see any of it.</p>
+
+    <h2>What it sends</h2>
+    <p>Nothing, unless you enter a license key. Then it asks Polar, the company that sells the subscription for us, whether the key is good: when you enter it, about once a day after that, and when you remove it. It sends the key, the id numbers of the product and of this browser's place on the key, and a label with the date you added the browser. Like every website, Polar also sees your internet address while it answers. The extension uses the answer only to know whether the subscription is active.</p>
+
+    <h2>What it reads on YouTube</h2>
+    <p>It runs only on www.youtube.com. It looks at the page there, on your computer, to find the parts to hide. It keeps none of it and sends none of it.</p>
+
+    <h2>When you pay</h2>
+    <p>Polar (Polar Software, Inc.) is the seller. You give your email address, payment details and country to Polar, not to us, under <a href="https://polar.sh/legal/privacy-policy">Polar's privacy policy</a>. We can see your email address, your country and your orders there, and use them to help you and to keep our accounts. We never see your card number.</p>
+
+    <h2>This website</h2>
+    <p>It sets no cookies and has no trackers. It is served by GitHub Pages, which logs visitors' internet addresses to keep the service safe. A link from here to the checkout or the store says that it came from this site.</p>
+
+    <h2>What we never do</h2>
+    <p>We never sell your data, give it to advertisers, or use it for anything but the feature it is for. The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+    <h2>Removing everything</h2>
+    <p>Removing the extension from Chrome deletes what it kept in that browser. To have your order data removed as well, write to us, and we ask Polar to delete what the law does not make them keep.</p>
+
+    <h2>Changes and questions</h2>
+    <p>If this policy changes, the date below changes. If the change is about what is sent or kept, the extension says so before it happens.</p>
+    <p class="quiet">Last updated {{updated}}<!--if email--> · <a href="mailto:{{email}}">{{email}}</a><!--end--></p>
+  </main>
+</body>
+</html>
