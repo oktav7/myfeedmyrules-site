@@ -23,6 +23,7 @@ const facts = {
   ...site,
   month: plan.price.month,
   year: plan.price.year,
+  once: plan.price.once,
   url: site.domain ? `https://${site.domain}` : '',
   buy: site.checkout && `${site.checkout}?utm_source=site`,
   places: plan.places,
