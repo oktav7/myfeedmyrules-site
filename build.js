@@ -25,7 +25,7 @@ const facts = {
   year: plan.price.year,
   once: plan.price.once,
   url: site.domain ? `https://${site.domain}` : '',
-  buy: site.checkout && `${site.checkout}?utm_source=site`,
+  buy: site.store && site.checkout && `${site.checkout}?utm_source=site`, // no buying before it can be installed
   places: plan.places,
 };
 

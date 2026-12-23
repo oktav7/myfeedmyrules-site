@@ -5,8 +5,8 @@ module.exports = {
   domain: 'myfeedmyrules.com',
   store: '', // the Chrome Web Store page; empty until the extension is published
   demo: 'https://github.com/oktav7/myfeedmyrules-demo#readme', // where the button leads until then
-  checkout: '', // Polar's checkout link; empty until the account is approved
-  portal: '',
+  checkout: 'https://buy.polar.sh/polar_cl_NTAlxTN6J0jOrNp198CkHFxomNvLRjoXDqL3L45o7uu', // Polar's checkout link; the pages show it once store is filled in
+  portal: 'https://polar.sh/myfeedmyrules/portal',
   email: 'hello@myfeedmyrules.com', // where customers write; forwarded to Ed
   owner: 'Eduard Mitsura', // who makes it, as the store shows it: a name, and the address if it is public
   updated: 'December 23, 2026', // of the privacy and terms pages
