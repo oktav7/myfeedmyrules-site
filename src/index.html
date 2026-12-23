@@ -50,6 +50,8 @@
     .cta { display: inline-block; padding: 15px 26px; border-radius: 12px; background: var(--lit); color: #2b1c00; font-weight: 700; font-size: 18px; text-decoration: none; }
     .cta:hover { background: #ffd58f; }
     .cta.off { background: none; color: #fff; border: 1.5px solid #7fb3ad; font-weight: 600; }
+    .cta.off:hover { background: rgba(255, 255, 255, 0.08); }
+    .cta.off span { display: block; margin-top: 3px; color: #d8ebe8; font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
     .small { font-size: 15px; margin-top: 14px; color: #bcd9d5; }
 
     /* The drawn page: a video site before and after. The switch works. */
@@ -125,7 +127,7 @@
         <div>
           <h1>Open YouTube. See only what you came for.</h1>
           <p class="lede">{{name}} is a Chrome extension. It hides the home feed, Shorts, suggested videos and comments on YouTube™. Search and your own lists stay.</p>
-          <!--if store--><a class="cta" href="{{store}}?utm_source=site">Add extension to Chrome</a><!--else--><span class="cta off">Coming soon to the Chrome Web Store</span><!--end-->
+          <!--if store--><a class="cta" href="{{store}}?utm_source=site">Add extension to Chrome</a><!--else--><a class="cta off" href="{{demo}}">Coming soon to the Chrome Web Store<span>Know your way around GitHub? Try the demo now</span></a><!--end-->
           <p class="small">Free to install, no sign-up, no card. Everything is free for a week, then for an hour a day, or all day if you pay.</p>
         </div>
         <div class="demo">

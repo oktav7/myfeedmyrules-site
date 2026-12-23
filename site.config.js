@@ -4,6 +4,7 @@ module.exports = {
   name: 'My Feed My Rules',
   domain: 'myfeedmyrules.com',
   store: '', // the Chrome Web Store page; empty until the extension is published
+  demo: 'https://github.com/oktav7/myfeedmyrules-demo#readme', // where the button leads until then
   checkout: '', // Polar's checkout link; empty until the account is approved
   portal: '',
   email: 'hello@myfeedmyrules.com', // where customers write; forwarded to Ed
