@@ -17,7 +17,7 @@ for (const fact of ['domain', 'email', 'owner']) if (!site[fact]) problems.push(
 if (site.store && !(site.checkout && site.portal)) problems.push('The store link is there, and nothing can be bought yet.');
 if (Boolean(site.checkout) !== Boolean(site.portal)) problems.push('Of checkout and portal, one is empty.');
 if (/youtube|google/i.test(site.domain)) problems.push('The address contains someone else\'s mark.');
-if (plan.fullDays !== 7 || plan.freeMinutes !== 60) problems.push('The pages say "a week" and "an hour a day", and the extension does not.');
+if (plan.fullDays !== 7 || plan.freeMinutes !== 30) problems.push('The pages say "a week" and "30 minutes a day", and the extension does not.');
 
 const facts = {
   ...site,
