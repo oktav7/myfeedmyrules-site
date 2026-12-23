@@ -7,7 +7,7 @@ module.exports = {
   checkout: '', // Polar's checkout link; empty until the account is approved
   portal: '',
   email: 'hello@myfeedmyrules.com', // where customers write; forwarded to Ed
-  owner: '', // who makes it, as the store shows it: a name, and the address if it is public
+  owner: 'Eduard Mitsura', // who makes it, as the store shows it: a name, and the address if it is public
   updated: 'December 22, 2026', // of the privacy and terms pages
   refundDays: 14,
   extension: '../youtube_blocker_paid/extension', // only build.js reads this
