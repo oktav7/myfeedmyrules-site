@@ -13,6 +13,10 @@ const plan = require(join(here, site.extension, 'config.js'));
 const problems = [];
 if (plan.name !== site.name) problems.push(`The extension is called "${plan.name}", the site "${site.name}".`);
 if (plan.checkout !== site.checkout || plan.portal !== site.portal) problems.push('The extension and the site have different payment links.');
+for (const fact of ['domain', 'email', 'owner']) if (!site[fact]) problems.push(`site.config.js: "${fact}" is empty.`);
+if (site.store && !(site.checkout && site.portal)) problems.push('The store link is there, and nothing can be bought yet.');
+if (Boolean(site.checkout) !== Boolean(site.portal)) problems.push('Of checkout and portal, one is empty.');
+if (/youtube|google/i.test(site.domain)) problems.push('The address contains someone else\'s mark.');
 if (plan.fullDays !== 7 || plan.freeMinutes !== 60) problems.push('The pages say "a week" and "an hour a day", and the extension does not.');
 
 const facts = {
@@ -21,6 +25,7 @@ const facts = {
   year: plan.price.year,
   url: site.domain ? `https://${site.domain}` : '',
   buy: site.checkout && `${site.checkout}?utm_source=site`,
+  places: plan.places,
 };
 
 function fill(text, file) {
