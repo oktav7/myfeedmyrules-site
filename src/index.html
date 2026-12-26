@@ -36,15 +36,10 @@
     a { color: inherit; text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
     .top :focus-visible, footer :focus-visible, .steps :focus-visible { outline-color: var(--lit); }
+    #questions { scroll-margin-top: 32px; }
 
     /* First screen */
-    .top { background: var(--field); color: #fff; padding-top: 22px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(36px, 6vw, 72px); }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 19px; text-decoration: none; }
-    .brand img { width: 34px; height: 34px; }
-    nav { display: flex; gap: 22px; font-size: 15px; }
-    nav a { text-decoration: none; padding: 10px 0; }
-    nav a:hover { text-decoration: underline; }
+    .top { background: var(--field); color: #fff; padding-top: clamp(28px, 4.5vw, 56px); }
     .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
     .lede { font-size: 20px; line-height: 1.45; margin: 22px 0 28px; color: #d8ebe8; }
     .cta { display: inline-block; padding: 15px 26px; border-radius: 12px; background: var(--lit); color: #2b1c00; font-weight: 700; font-size: 18px; text-decoration: none; }
@@ -112,17 +107,13 @@
     footer p + p { margin-top: 10px; color: #a9ccc7; font-size: 14px; }
 
     @media (max-width: 900px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 520px) { nav a:first-child { display: none; } .shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shorts b:nth-child(n + 5) { display: none; } }
+    @media (max-width: 520px) { .shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shorts b:nth-child(n + 5) { display: none; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <div class="band top">
     <div class="inner">
-      <header>
-        <a class="brand" href="/"><img src="/img/icon.svg" width="34" height="34" alt="">{{name}}</a>
-        <nav aria-label="Page"><a href="#hides">What it hides</a><a href="#price">Price</a><a href="#questions">Questions</a></nav>
-      </header>
       <div class="hero">
         <div>
           <h1>Open YouTube. See only what you came for.</h1>

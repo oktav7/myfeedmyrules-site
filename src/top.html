@@ -1,0 +1,51 @@
+<!-- The top line of every page: the brand and the button. It stays in place while the page scrolls.
+     build.js puts the styles at the end of <head> and the rest at the start of <body>. -->
+<style>
+    /* Top line. --top is its height: a jump inside the page, or the Tab key, stops below it. */
+    html { --top: 68px; scroll-padding-top: var(--top); }
+    .topline { position: sticky; top: 0; z-index: 10; box-sizing: border-box; min-height: var(--top); padding: 12px max(5vw, 20px); background: #0e4a45; color: #fff; font-size: 15px; line-height: 1.2; }
+    .topline > div { display: flex; align-items: center; gap: 28px; max-width: 1120px; margin: 0 auto; white-space: nowrap; }
+    .topline a, .toplinks a { color: inherit; text-decoration: none; }
+    .topline .brand { display: flex; align-items: center; gap: 12px; flex: none; margin-right: auto; font-weight: 650; font-size: 19px; }
+    .topline .brand img { flex: none; width: 34px; height: 34px; }
+    .topline nav { display: flex; gap: 22px; }
+    .topline nav a, .toplinks a { padding: 10px 0; }
+    .topline nav a:hover, .toplinks a:hover { text-decoration: underline; }
+    .topline .get { padding: 12px 20px; border-radius: 12px; background: #ffc66b; color: #2b1c00; font-weight: 700; font-size: 16px; }
+    .topline .get:hover { background: #ffd58f; }
+    .topline :focus-visible, .toplinks :focus-visible { outline: 3px solid #ffc66b; outline-offset: 3px; border-radius: 6px; }
+    .topline .get:focus-visible { outline-color: #fff; border-radius: 12px; }
+    .toplinks { display: none; }
+    /* On a narrow screen the links scroll away, and the brand and the button stay. */
+    @media (max-width: 860px) {
+      .topline nav { display: none; }
+      .toplinks { display: flex; gap: 22px; padding: 2px max(5vw, 20px); background: #0e4a45; color: #fff; font-size: 15px; }
+    }
+    /* There the button says "Add extension", which leaves the brand its one line. */
+    @media (max-width: 560px) {
+      .topline > div { gap: 12px; }
+      .topline .brand { gap: 10px; font-size: 17px; }
+      .topline .get { padding: 12px 16px; font-size: 15px; }
+      .topline .get span { display: none; }
+    }
+    @media (max-width: 389px) {
+      .topline > div { gap: 10px; }
+      .topline .brand { gap: 8px; font-size: 16px; }
+      .topline .brand img { width: 30px; height: 30px; }
+      .topline .get { padding-inline: 12px; }
+    }
+    @media (max-width: 356px) {
+      .topline > div { gap: 8px; }
+      .topline .brand { font-size: 14.5px; }
+      .topline .brand img { width: 28px; height: 28px; }
+      .topline .get { padding-inline: 10px; font-size: 14px; }
+    }
+    @media (max-width: 330px) { .topline { padding-inline: 16px; } .topline .brand { font-size: 14px; } }
+    @media print { .topline { position: static; background: none; color: #10302d; } .topline nav, .topline .get, .toplinks { display: none; } }
+</style>
+  <header class="topline"><div>
+    <a class="brand" href="/"><img src="/img/icon.svg" width="34" height="34" alt=""><span>{{name}}</span></a>
+    <nav aria-label="Page"><a href="/#hides">What it hides</a><a href="/#price">Price</a><a href="/#questions">Questions</a></nav>
+    <!--if store--><a class="get" href="{{store}}?utm_source=site">Add extension<span> to Chrome</span></a><!--end-->
+  </div></header>
+  <nav class="toplinks" aria-label="Page"><a href="/#hides">What it hides</a><a href="/#price">Price</a><a href="/#questions">Questions</a></nav>

@@ -41,11 +41,18 @@ function fill(text, file) {
   });
 }
 
+// src/top.html, the line with the brand and the button, goes on every page.
+const [topStyle, topLine] = readFileSync(join(here, 'src/top.html'), 'utf8').replace(/<!--(?!if|else|end)[\s\S]*?-->\n/, '').split('</style>\n');
+function withTop(page, file) {
+  if (!page.includes('</head>') || !page.includes('<body>\n')) problems.push(`${file}: no place for the top line`);
+  return page.replace('</head>', () => `  ${topStyle}  </style>\n</head>`).replace('<body>\n', () => `<body>\n${topLine}`);
+}
+
 const out = join(here, 'docs');
 rmSync(out, { recursive: true, force: true });
 for (const name of readdirSync(join(here, 'src'), { recursive: true })) {
-  if (!name.endsWith('.html') || name === 'og.html') continue;
-  const page = fill(readFileSync(join(here, 'src', name), 'utf8'), name);
+  if (!name.endsWith('.html') || name === 'og.html' || name === 'top.html') continue;
+  const page = fill(withTop(readFileSync(join(here, 'src', name), 'utf8'), name), name);
   if (page.includes('\u2014')) problems.push(`${name}: an em dash`);
   mkdirSync(dirname(join(out, name)), { recursive: true });
   writeFileSync(join(out, name), page);
