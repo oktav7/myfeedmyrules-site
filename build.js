@@ -48,15 +48,44 @@ function withTop(page, file) {
   return page.replace('</head>', () => `  ${topStyle}  </style>\n</head>`).replace('<body>\n', () => `<body>\n${topLine}`);
 }
 
+// What Google needs from every page, checked at each build. Returns the page's address.
+const seen = {};
+function findable(page, file) {
+  const address = `${facts.url}/${file.replace(/index\.html$/, '')}`;
+  const one = (what, found) => { if (found.length !== 1) problems.push(`${file}: ${found.length} of ${what}, not 1`); return found[0]?.[1] ?? ''; };
+  const title = one('<title>', [...page.matchAll(/<title>([^<]*)<\/title>/g)]);
+  const about = one('description', [...page.matchAll(/<meta name="description" content="([^"]*)"/g)]);
+  const home = one('canonical', [...page.matchAll(/<link rel="canonical" href="([^"]*)"/g)]);
+  one('<h1>', [...page.matchAll(/<h1[^>]*>([^<]*)/g)]);
+  if (title.length > 65) problems.push(`${file}: the title has ${title.length} characters, more than Google tends to show`);
+  if (about.length > 160) problems.push(`${file}: the description has ${about.length} characters, more than Google tends to show`);
+  if (home !== address) problems.push(`${file}: canonical is ${home}, the page is ${address}`);
+  for (const text of [title, about]) { if (seen[text]) problems.push(`${file}: the same title or description as ${seen[text]}`); seen[text] = file; }
+  return address;
+}
+
 const out = join(here, 'docs');
+const pages = [];
 rmSync(out, { recursive: true, force: true });
 for (const name of readdirSync(join(here, 'src'), { recursive: true })) {
   if (!name.endsWith('.html') || name === 'og.html' || name === 'top.html') continue;
   const page = fill(withTop(readFileSync(join(here, 'src', name), 'utf8'), name), name);
   if (page.includes('\u2014')) problems.push(`${name}: an em dash`);
+  pages.push([name, page, findable(page, name)]);
   mkdirSync(dirname(join(out, name)), { recursive: true });
   writeFileSync(join(out, name), page);
 }
+for (const [name, page] of pages) for (const [, path, id] of page.matchAll(/href="(\/[^"#]*)(?:#([^"]*))?"/g)) {
+  const to = pages.find(([file]) => `/${file.replace(/index\.html$/, '')}` === path);
+  if (path.endsWith('/') && !to) problems.push(`${name}: a link to ${path}, which is no page`);
+  if (id && to && !to[1].includes(`id="${id}"`)) problems.push(`${name}: a link to #${id}, which is not on ${path}`);
+}
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([, , address]) => `  <url><loc>${address}</loc></url>`).sort().join('\n')}
+</urlset>
+`);
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${facts.url}/sitemap.xml\n`);
 mkdirSync(join(out, 'img'), { recursive: true });
 cpSync(join(here, site.extension, 'icons/icon-32.png'), join(out, 'img/icon-32.png'));
 cpSync(join(here, site.extension, '../tools/icon.svg'), join(out, 'img/icon.svg'));
