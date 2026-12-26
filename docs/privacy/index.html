@@ -61,6 +61,13 @@
       .topline .get { padding-inline: 10px; font-size: 14px; }
     }
     @media (max-width: 330px) { .topline { padding-inline: 16px; } .topline .brand { font-size: 14px; } }
+    .bottom { padding: 36px max(5vw, 20px); background: #0e4a45; color: #d8ebe8; font-size: 15px; line-height: 1.55; }
+    .bottom > div { max-width: 1120px; margin: 0 auto; }
+    .bottom p { margin: 0; }
+    .bottom p + p { margin-top: 10px; }
+    .bottom .fine { color: #a9ccc7; font-size: 14px; }
+    .bottom a { color: inherit; text-underline-offset: 3px; }
+    .bottom :focus-visible { outline: 3px solid #ffc66b; outline-offset: 3px; border-radius: 6px; }
     @media print { .topline { position: static; background: none; color: #10302d; } .topline nav, .topline .get, .toplinks { display: none; } }
   </style>
 </head>
@@ -107,5 +114,11 @@
     <p>My Feed My Rules is made by Eduard Mitsura.</p>
     <p class="quiet">Last updated December 25, 2026 · <a href="mailto:hello@myfeedmyrules.com">hello@myfeedmyrules.com</a></p>
   </main>
+  <footer class="bottom"><div>
+    <p><a href="/hide-youtube-shorts/">How to hide YouTube Shorts on a computer</a></p>
+    <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="mailto:hello@myfeedmyrules.com">Contact</a> &nbsp; <a href="https://polar.sh/myfeedmyrules/portal">Manage purchase</a></p>
+    <p class="fine">Also from us: <a href="https://linneastyle.com">Linnea: Capsule Wardrobe</a>. A personal stylist for the wardrobe you already own.</p>
+    <p class="fine">YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. My Feed My Rules is an independent product, not made or endorsed by Google.</p>
+  </div></footer>
 </body>
 </html>

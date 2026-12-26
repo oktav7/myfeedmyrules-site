@@ -41,11 +41,12 @@ function fill(text, file) {
   });
 }
 
-// src/top.html, the line with the brand and the button, goes on every page.
+// Every page gets src/top.html, the line with the brand and the button, and src/bottom.html, the links and the small print.
 const [topStyle, topLine] = readFileSync(join(here, 'src/top.html'), 'utf8').replace(/<!--(?!if|else|end)[\s\S]*?-->\n/, '').split('</style>\n');
-function withTop(page, file) {
-  if (!page.includes('</head>') || !page.includes('<body>\n')) problems.push(`${file}: no place for the top line`);
-  return page.replace('</head>', () => `  ${topStyle}  </style>\n</head>`).replace('<body>\n', () => `<body>\n${topLine}`);
+const bottom = readFileSync(join(here, 'src/bottom.html'), 'utf8');
+function framed(page, file) {
+  for (const place of ['</head>', '<body>\n', '<!--bottom-->\n']) if (page.split(place).length !== 2) problems.push(`${file}: ${place.trim()} has to be there once`);
+  return page.replace('</head>', () => `  ${topStyle}  </style>\n</head>`).replace('<body>\n', () => `<body>\n${topLine}`).replace('<!--bottom-->\n', () => bottom);
 }
 
 // What Google needs from every page, checked at each build. Returns the page's address.
@@ -68,8 +69,8 @@ const out = join(here, 'docs');
 const pages = [];
 rmSync(out, { recursive: true, force: true });
 for (const name of readdirSync(join(here, 'src'), { recursive: true })) {
-  if (!name.endsWith('.html') || name === 'og.html' || name === 'top.html') continue;
-  const page = fill(withTop(readFileSync(join(here, 'src', name), 'utf8'), name), name);
+  if (!name.endsWith('.html') || ['og.html', 'top.html', 'bottom.html'].includes(name)) continue;
+  const page = fill(framed(readFileSync(join(here, 'src', name), 'utf8'), name), name);
   if (page.includes('\u2014')) problems.push(`${name}: an em dash`);
   pages.push([name, page, findable(page, name)]);
   mkdirSync(dirname(join(out, name)), { recursive: true });
@@ -108,7 +109,7 @@ if (process.argv.includes('--images')) {
   ]);
   await browser.close();
 }
-for (const [from, to] of [['og.png', 'img/og.png'], ['apple-touch-icon.png', 'apple-touch-icon.png']]) {
+for (const [from, to] of [['og.png', 'img/og.png'], ['popup.png', 'img/popup.png'], ['apple-touch-icon.png', 'apple-touch-icon.png']]) {
   if (existsSync(join(here, 'img', from))) cpSync(join(here, 'img', from), join(out, to));
 }
 

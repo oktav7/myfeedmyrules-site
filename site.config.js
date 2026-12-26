@@ -10,6 +10,7 @@ module.exports = {
   email: 'hello@myfeedmyrules.com', // where customers write; forwarded to Ed
   owner: 'Eduard Mitsura', // who makes it, as the store shows it: a name, and the address if it is public
   updated: 'December 25, 2026', // of the privacy and terms pages
+  tried: 'December 26, 2026', // when every way in the guide to Shorts was last tried on live YouTube
   refundDays: 14,
   extension: '../youtube_blocker_paid/extension', // only build.js reads this
 };

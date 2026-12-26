@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to hide YouTube Shorts on a computer: My Feed My Rules</title>
+  <meta name="description" content="YouTube has no single switch for it on a computer. Five ways that work, each one tried on the live site, and where Shorts still show up.">
+  <link rel="canonical" href="https://myfeedmyrules.com/hide-youtube-shorts/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="How to hide YouTube Shorts on a computer">
+  <meta property="og:description" content="Five ways that work, each one tried on the live site, and where Shorts still show up.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://myfeedmyrules.com/hide-youtube-shorts/">
+  <meta property="og:image" content="https://myfeedmyrules.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: light dark; --page: light-dark(#ffffff, #0b2422); --ink: light-dark(#10302d, #e6f2f0); --quiet: light-dark(#4b6663, #9dbab6); --line: light-dark(#d3e2df, #21443f); --soft: light-dark(#eef5f4, #102f2c); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+    h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.5em; text-wrap: balance; }
+    h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 2em 0 0.4em; text-wrap: balance; }
+    p, ol { margin: 0 0 1em; } ol { padding-left: 1.4em; } li + li { margin-top: 0.3em; }
+    a { color: inherit; text-underline-offset: 3px; }
+    code { font: 0.92em ui-monospace, Menlo, Consolas, monospace; padding: 2px 6px; border-radius: 6px; background: var(--soft); overflow-wrap: anywhere; }
+    :focus-visible { outline: 3px solid light-dark(#1b7068, #7fd0c6); outline-offset: 3px; border-radius: 6px; }
+    .lede { font-size: 20px; line-height: 1.5; }
+    .quiet { color: var(--quiet); }
+    table { width: 100%; margin: 28px 0 0; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+    th, td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { border-top: 0; color: var(--quiet); font-weight: 400; font-size: 15px; }
+    tbody th { width: 34%; font-weight: 650; }
+    tr:last-child > * { border-bottom: 1px solid var(--line); }
+    .ours { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; margin-top: 20px; }
+    .ours img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .cta { display: inline-block; margin-top: 6px; padding: 14px 22px; border-radius: 12px; background: #ffc66b; color: #2b1c00; font-weight: 700; text-decoration: none; }
+    .cta:hover { background: #ffd58f; }
+    @media (max-width: 700px) { .ours { grid-template-columns: minmax(0, 1fr); gap: 20px; } .ours img { max-width: 336px; } }
+    @media (max-width: 520px) { table { font-size: 15px; } th, td { padding-right: 10px; } }
+  </style>
+  <style>
+    /* Top line. --top is its height: a jump inside the page, or the Tab key, stops below it. */
+    html { --top: 68px; scroll-padding-top: var(--top); }
+    .topline { position: sticky; top: 0; z-index: 10; box-sizing: border-box; min-height: var(--top); padding: 12px max(5vw, 20px); background: #0e4a45; color: #fff; font-size: 15px; line-height: 1.2; }
+    .topline > div { display: flex; align-items: center; gap: 28px; max-width: 1120px; margin: 0 auto; white-space: nowrap; }
+    .topline a, .toplinks a { color: inherit; text-decoration: none; }
+    .topline .brand { display: flex; align-items: center; gap: 12px; flex: none; margin-right: auto; font-weight: 650; font-size: 19px; }
+    .topline .brand img { flex: none; width: 34px; height: 34px; }
+    .topline nav { display: flex; gap: 22px; }
+    .topline nav a, .toplinks a { padding: 10px 0; }
+    .topline nav a:hover, .toplinks a:hover { text-decoration: underline; }
+    .topline .get { padding: 12px 20px; border-radius: 12px; background: #ffc66b; color: #2b1c00; font-weight: 700; font-size: 16px; }
+    .topline .get:hover { background: #ffd58f; }
+    .topline :focus-visible, .toplinks :focus-visible { outline: 3px solid #ffc66b; outline-offset: 3px; border-radius: 6px; }
+    .topline .get:focus-visible { outline-color: #fff; border-radius: 12px; }
+    .toplinks { display: none; }
+    /* On a narrow screen the links scroll away, and the brand and the button stay. */
+    @media (max-width: 860px) {
+      .topline nav { display: none; }
+      .toplinks { display: flex; gap: 22px; padding: 2px max(5vw, 20px); background: #0e4a45; color: #fff; font-size: 15px; }
+    }
+    /* There the button says "Add extension", which leaves the brand its one line. */
+    @media (max-width: 560px) {
+      .topline > div { gap: 12px; }
+      .topline .brand { gap: 10px; font-size: 17px; }
+      .topline .get { padding: 12px 16px; font-size: 15px; }
+      .topline .get span { display: none; }
+    }
+    @media (max-width: 389px) {
+      .topline > div { gap: 10px; }
+      .topline .brand { gap: 8px; font-size: 16px; }
+      .topline .brand img { width: 30px; height: 30px; }
+      .topline .get { padding-inline: 12px; }
+    }
+    @media (max-width: 356px) {
+      .topline > div { gap: 8px; }
+      .topline .brand { font-size: 14.5px; }
+      .topline .brand img { width: 28px; height: 28px; }
+      .topline .get { padding-inline: 10px; font-size: 14px; }
+    }
+    @media (max-width: 330px) { .topline { padding-inline: 16px; } .topline .brand { font-size: 14px; } }
+    .bottom { padding: 36px max(5vw, 20px); background: #0e4a45; color: #d8ebe8; font-size: 15px; line-height: 1.55; }
+    .bottom > div { max-width: 1120px; margin: 0 auto; }
+    .bottom p { margin: 0; }
+    .bottom p + p { margin-top: 10px; }
+    .bottom .fine { color: #a9ccc7; font-size: 14px; }
+    .bottom a { color: inherit; text-underline-offset: 3px; }
+    .bottom :focus-visible { outline: 3px solid #ffc66b; outline-offset: 3px; border-radius: 6px; }
+    @media print { .topline { position: static; background: none; color: #10302d; } .topline nav, .topline .get, .toplinks { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topline"><div>
+    <a class="brand" href="/"><img src="/img/icon.svg" width="34" height="34" alt=""><span>My Feed My Rules</span></a>
+    <nav aria-label="Page"><a href="/#hides">What it hides</a><a href="/#price">Price</a><a href="/#questions">Questions</a></nav>
+    <a class="get" href="https://chromewebstore.google.com/detail/hpdcobeiidindlfdnklmlaonlfkallob?utm_source=site">Add extension<span> to Chrome</span></a>
+  </div></header>
+  <nav class="toplinks" aria-label="Page"><a href="/#hides">What it hides</a><a href="/#price">Price</a><a href="/#questions">Questions</a></nav>
+  <main>
+    <h1>How to hide YouTube Shorts on a computer</h1>
+    <p class="lede">YouTube has no single switch for this on a computer, at least none that we could find. Its own tools keep Shorts off some pages. An extension can hide them everywhere.</p>
+    <p>We tried all five ways on the live site on December 26, 2026. We also make one of these extensions, so YouTube's own ways come first.</p>
+
+    <table>
+      <thead><tr><th scope="col">What you do</th><th scope="col">Shorts are gone from</th><th scope="col">They still show up in</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#search">Choose "Videos" in search</a></th><td>That one search</td><td>Everything else</td></tr>
+        <tr><th scope="row"><a href="#channel">Open a channel's Videos tab</a></th><td>That channel's list</td><td>Everything else</td></tr>
+        <tr><th scope="row"><a href="#home">Turn off and clear your history</a></th><td>The home page, with every other suggestion there</td><td>Search and channel pages</td></tr>
+        <tr><th scope="row"><a href="#link">Change a link</a></th><td>The one Short you were sent</td><td>Everything else</td></tr>
+        <tr><th scope="row"><a href="#extension">Add an extension</a></th><td>Every page, with ours</td><td>Other browsers, and your phone</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="search">1. In search, choose "Videos"</h2>
+    <p>Search for something, press <b>Filters</b>, and choose <b>Videos</b> under Type. We tried three searches, with 16 to 28 Shorts in each. With the filter on, there were none.</p>
+    <p>It works for that one search. Search for something else, and you choose it again.</p>
+
+    <h2 id="channel">2. On a channel, open the Videos tab</h2>
+    <p>A channel's front page mixes Shorts with videos. Its <b>Videos</b> tab does not: on the two big channels we tried, there was not one Short among the first 60 videos.</p>
+
+    <h2 id="home">3. On the home page, turn off your watch history and clear it</h2>
+    <ol>
+      <li>Open <a href="https://www.youtube.com/feed/history">youtube.com/feed/history</a>.</li>
+      <li>Press <b>Pause watch history</b>, and confirm.</li>
+      <li>Press <b>Clear all watch history</b>, and confirm. This cannot be undone.</li>
+    </ol>
+    <p>You need both. When we only paused it, the home page still had its ten Shorts. After clearing it too, the page was empty: no Shorts, and no videos either. <a href="https://support.google.com/youtube/answer/6342839">YouTube's own help</a> also says to do both.</p>
+    <p>The price is your history. And a search still brought up 27 Shorts.</p>
+
+    <h2 id="link">4. When someone sends you a Short, change the link</h2>
+    <p>Replace <code>shorts/</code> with <code>watch?v=</code> in the address, and it opens as a normal video, with nothing to swipe to:</p>
+    <p><code>youtube.com/shorts/_9Jn2j6tcO0</code><br><code>youtube.com/watch?v=_9Jn2j6tcO0</code></p>
+
+    <h2 id="extension">5. To hide them everywhere, add an extension</h2>
+    <p>Several Chrome extensions hide Shorts, and some of them are free. This is what ours does.</p>
+    <div class="ours">
+      <div>
+        <p>My Feed My Rules hides Shorts on the home page, in search, in Subscriptions, on channel pages and in the left menu. A link to a Short opens as a normal video, by itself.</p>
+        <p>It can also hide the home feed, suggested videos and comments, and stop autoplay. Each has its own switch, so you decide what comes back.</p>
+        <p>Everything is free for a week, then for 30 minutes a day. To keep it on all day, you pay US$19.99 a year. It never learns what you watch.</p>
+        <p><a class="cta" href="https://chromewebstore.google.com/detail/hpdcobeiidindlfdnklmlaonlfkallob?utm_source=site">Add extension to Chrome</a></p>
+        <p class="quiet">If YouTube is already open, reload it once.</p>
+      </div>
+      <img src="/img/popup.png" width="672" height="708" alt="The switches of My Feed My Rules: Home feed, Shorts, Subscriptions feed, Explore, Suggested videos, Autoplay, Comments and Extra shelves in search results, all on.">
+    </div>
+
+    <h2 id="phone">What about the phone?</h2>
+    <p>There, YouTube's app has a limit of its own. Open the <b>You</b> tab, then <b>Settings</b>, <b>Time management</b> and <b>Shorts feed limit</b>, and set it to zero. The app reminds you when you reach the limit, and you can dismiss the reminder. <a href="https://support.google.com/youtube/answer/16671528">YouTube's own steps</a>.</p>
+    <p>We have not tried this one ourselves. My Feed My Rules does not work on phones yet.</p>
+
+    <h2 id="changed">Did something change?</h2>
+    <p>YouTube changes its pages without notice. If a step here no longer works, write to <a href="mailto:hello@myfeedmyrules.com">hello@myfeedmyrules.com</a> and we fix the page.</p>
+    <p class="quiet">Last tried December 26, 2026, in Chrome on a Mac. YouTube's own ways were tried signed out, so a button may have another name when you are signed in.</p>
+  </main>
+  <footer class="bottom"><div>
+    <p><a href="/hide-youtube-shorts/">How to hide YouTube Shorts on a computer</a></p>
+    <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="mailto:hello@myfeedmyrules.com">Contact</a> &nbsp; <a href="https://polar.sh/myfeedmyrules/portal">Manage purchase</a></p>
+    <p class="fine">Also from us: <a href="https://linneastyle.com">Linnea: Capsule Wardrobe</a>. A personal stylist for the wardrobe you already own.</p>
+    <p class="fine">YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. My Feed My Rules is an independent product, not made or endorsed by Google.</p>
+  </div></footer>
+</body>
+</html>

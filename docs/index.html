@@ -35,7 +35,7 @@
     p { margin: 0; text-wrap: pretty; }
     a { color: inherit; text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-    .top :focus-visible, footer :focus-visible, .steps :focus-visible { outline-color: var(--lit); }
+    .top :focus-visible, .steps :focus-visible { outline-color: var(--lit); }
     #questions { scroll-margin-top: 32px; }
 
     /* First screen */
@@ -102,9 +102,6 @@
     details:last-of-type { border-bottom: 1px solid var(--line); }
     summary { cursor: pointer; font-weight: 650; padding: 13px 0; }
     details p { padding: 0 0 16px; color: var(--quiet); max-width: 68ch; }
-    footer { background: var(--field); color: #d8ebe8; font-size: 15px; }
-    footer .band { padding-block: 36px; }
-    footer p + p { margin-top: 10px; color: #a9ccc7; font-size: 14px; }
 
     @media (max-width: 900px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 520px) { .shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shorts b:nth-child(n + 5) { display: none; } }
@@ -151,6 +148,13 @@
       .topline .get { padding-inline: 10px; font-size: 14px; }
     }
     @media (max-width: 330px) { .topline { padding-inline: 16px; } .topline .brand { font-size: 14px; } }
+    .bottom { padding: 36px max(5vw, 20px); background: #0e4a45; color: #d8ebe8; font-size: 15px; line-height: 1.55; }
+    .bottom > div { max-width: 1120px; margin: 0 auto; }
+    .bottom p { margin: 0; }
+    .bottom p + p { margin-top: 10px; }
+    .bottom .fine { color: #a9ccc7; font-size: 14px; }
+    .bottom a { color: inherit; text-underline-offset: 3px; }
+    .bottom :focus-visible { outline: 3px solid #ffc66b; outline-offset: 3px; border-radius: 6px; }
     @media print { .topline { position: static; background: none; color: #10302d; } .topline nav, .topline .get, .toplinks { display: none; } }
   </style>
 </head>
@@ -261,13 +265,12 @@
     </div>
   </div>
 
-  <footer>
-    <div class="band"><div class="inner">
-      <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="mailto:hello@myfeedmyrules.com">Contact</a> &nbsp; <a href="https://polar.sh/myfeedmyrules/portal">Manage purchase</a></p>
-      <p>Also from us: <a href="https://linneastyle.com">Linnea: Capsule Wardrobe</a>. A personal stylist for the wardrobe you already own.</p>
-      <p>YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. My Feed My Rules is an independent product, not made or endorsed by Google.</p>
-    </div></div>
-  </footer>
+  <footer class="bottom"><div>
+    <p><a href="/hide-youtube-shorts/">How to hide YouTube Shorts on a computer</a></p>
+    <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="mailto:hello@myfeedmyrules.com">Contact</a> &nbsp; <a href="https://polar.sh/myfeedmyrules/portal">Manage purchase</a></p>
+    <p class="fine">Also from us: <a href="https://linneastyle.com">Linnea: Capsule Wardrobe</a>. A personal stylist for the wardrobe you already own.</p>
+    <p class="fine">YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. My Feed My Rules is an independent product, not made or endorsed by Google.</p>
+  </div></footer>
   <script>
     // Shows the crowded page for a moment, then flips the switch once. After that it is the reader's.
     const flip = document.getElementById('flip');

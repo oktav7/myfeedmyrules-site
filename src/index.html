@@ -35,7 +35,7 @@
     p { margin: 0; text-wrap: pretty; }
     a { color: inherit; text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-    .top :focus-visible, footer :focus-visible, .steps :focus-visible { outline-color: var(--lit); }
+    .top :focus-visible, .steps :focus-visible { outline-color: var(--lit); }
     #questions { scroll-margin-top: 32px; }
 
     /* First screen */
@@ -102,9 +102,6 @@
     details:last-of-type { border-bottom: 1px solid var(--line); }
     summary { cursor: pointer; font-weight: 650; padding: 13px 0; }
     details p { padding: 0 0 16px; color: var(--quiet); max-width: 68ch; }
-    footer { background: var(--field); color: #d8ebe8; font-size: 15px; }
-    footer .band { padding-block: 36px; }
-    footer p + p { margin-top: 10px; color: #a9ccc7; font-size: 14px; }
 
     @media (max-width: 900px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 520px) { .shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shorts b:nth-child(n + 5) { display: none; } }
@@ -212,13 +209,7 @@
     </div>
   </div>
 
-  <footer>
-    <div class="band"><div class="inner">
-      <p><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a><!--if email--> &nbsp; <a href="mailto:{{email}}">Contact</a><!--end--><!--if portal--> &nbsp; <a href="{{portal}}">Manage purchase</a><!--end--></p>
-      <p>Also from us: <a href="https://linneastyle.com">Linnea: Capsule Wardrobe</a>. A personal stylist for the wardrobe you already own.</p>
-      <p>YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. {{name}} is an independent product, not made or endorsed by Google.</p>
-    </div></div>
-  </footer>
+<!--bottom-->
   <script>
     // Shows the crowded page for a moment, then flips the switch once. After that it is the reader's.
     const flip = document.getElementById('flip');
