@@ -84,7 +84,7 @@
     .film .small { color: #9dbab6; }
     .screen { position: relative; scroll-margin: 16px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
     .screen video { display: block; width: 100%; height: 100%; }
-    .screen button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+    .screen button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: #000 url(/film/still.jpg) center / cover; font: inherit; cursor: pointer; } /* the still again: Safari darkens the video's own and draws a play sign on his face */
     .screen button span { position: absolute; left: clamp(14px, 3%, 32px); bottom: clamp(14px, 3%, 32px); display: flex; align-items: center; gap: 12px; padding: 14px 22px 14px 18px; border-radius: 40px; background: #fff; color: #10302d; font-weight: 700; font-size: 18px; line-height: 1.2; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); transition: background 0.2s; }
     .screen button:hover span { background: #cfe6e2; }
     .screen button:focus-visible { outline: none; }
