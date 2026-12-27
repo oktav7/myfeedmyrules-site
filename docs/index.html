@@ -76,6 +76,22 @@
     .flip input:checked + span::after { transform: translateX(26px); }
     .flip:has(input:focus-visible) { outline: 3px solid var(--lit); outline-offset: -3px; }
 
+    /* The film. It loads and starts only on a press, and nothing follows it. Its title and the whole picture fit in the window. */
+    .film { background: #071918; color: #fff; padding-block: clamp(36px, 4vw, 56px) clamp(40px, 5vw, 72px); }
+    .film .inner { max-width: min(1120px, max(560px, (100svh - var(--top) - 190px) * 16 / 9)); }
+    .film h2 { margin-bottom: 0.3em; }
+    .film .lede { margin: 0 0 24px; color: #bcd9d5; font-size: 18px; }
+    .film .small { color: #9dbab6; }
+    .screen { position: relative; scroll-margin: 16px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+    .screen video { display: block; width: 100%; height: 100%; }
+    .screen button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+    .screen button span { position: absolute; left: clamp(14px, 3%, 32px); bottom: clamp(14px, 3%, 32px); display: flex; align-items: center; gap: 12px; padding: 14px 22px 14px 18px; border-radius: 40px; background: #fff; color: #10302d; font-weight: 700; font-size: 18px; line-height: 1.2; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); transition: background 0.2s; }
+    .screen button:hover span { background: #cfe6e2; }
+    .screen button:focus-visible { outline: none; }
+    .screen button:focus-visible span { outline: 3px solid var(--lit); outline-offset: 3px; }
+    .screen button svg { flex: none; width: 18px; height: 20px; fill: #1b7068; }
+    @media (max-width: 520px) { .screen button span { gap: 9px; padding: 10px 16px 10px 13px; font-size: 15px; } .screen button svg { width: 14px; height: 16px; } }
+
     /* Lists */
     .two { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(32px, 6vw, 88px); }
     ul { list-style: none; margin: 0; padding: 0; }
@@ -203,6 +219,22 @@
     </div>
   </div>
 
+  <div class="band film" id="film">
+    <div class="inner">
+      <h2>What did you come for?</h2>
+      <p class="lede">Our film. Press play, if this is what you came for. Nothing plays after it.</p>
+      <div class="screen">
+        <video id="video" controls playsinline preload="none" width="2560" height="1440" poster="/film/still.jpg" aria-label="What did you come for? A film of a minute and a half">
+          <source src="/film/what-did-you-come-for.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0, mp4a.40.2"'>
+          <source src="/film/what-did-you-come-for-1080.mp4" type="video/mp4">
+          <track kind="captions" src="/film/captions.vtt" srclang="en" label="English">
+        </video>
+        <button type="button" id="play" hidden><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.8v16.4a1 1 0 0 0 1.5.9l14-8.2a1 1 0 0 0 0-1.8l-14-8.2A1 1 0 0 0 1 1.8z"/></svg>Play the film, 1:30</span></button>
+      </div>
+      <p class="small">With sound. Some scenes are bright and flicker.</p>
+    </div>
+  </div>
+
   <div class="band" id="hides">
     <div class="inner two">
       <div>
@@ -279,6 +311,18 @@
       const timer = setTimeout(() => { flip.checked = true; }, 1800);
       flip.addEventListener('change', () => clearTimeout(timer));
     }
+
+    // The film: our own button over the still, then the browser's controls. Without this script the controls are there from the start.
+    const video = document.getElementById('video'), play = document.getElementById('play');
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      video.parentElement.scrollIntoView({ block: 'nearest' }); // the whole picture, if a part of it is outside the window
+      video.play().catch(() => {}); // the controls are there if the browser refuses
+    });
   </script>
 </body>
 </html>

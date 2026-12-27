@@ -3,7 +3,7 @@
 //
 // In a page: {{name}} is a fact; <!--if store-->...<!--else-->...<!--end--> depends on one.
 
-const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require('node:fs');
+const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } = require('node:fs');
 const { homedir } = require('node:os');
 const { dirname, join } = require('node:path');
 
@@ -90,6 +90,11 @@ writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${fa
 mkdirSync(join(out, 'img'), { recursive: true });
 cpSync(join(here, site.extension, 'icons/icon-32.png'), join(out, 'img/icon-32.png'));
 cpSync(join(here, site.extension, '../tools/icon.svg'), join(out, 'img/icon.svg'));
+cpSync(join(here, 'film'), join(out, 'film'), { recursive: true, filter: (from) => !from.endsWith('.DS_Store') });
+for (const [name, page] of pages) for (const [, path] of page.matchAll(/(?:src|poster)="(\/film\/[^"]*)"/g)) {
+  if (!existsSync(join(out, path))) problems.push(`${name}: ${path} is not there`);
+  else if (statSync(join(out, path)).size > 60e6) problems.push(`${path} is over 60 MB: GitHub Pages gives us about 100 GB of traffic a month`);
+}
 writeFileSync(join(out, '.nojekyll'), '');
 if (site.domain) writeFileSync(join(out, 'CNAME'), site.domain + '\n');
 
