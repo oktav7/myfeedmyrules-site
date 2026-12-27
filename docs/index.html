@@ -228,7 +228,6 @@
           <source media="(max-width: 600px), (max-height: 500px)" src="/film/what-did-you-come-for-phone.mp4" type="video/mp4">
           <source src="/film/what-did-you-come-for.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0, mp4a.40.2"'>
           <source src="/film/what-did-you-come-for-1080.mp4" type="video/mp4">
-          <track kind="captions" src="/film/captions.vtt" srclang="en" label="English">
         </video>
         <button type="button" id="play" hidden><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.8v16.4a1 1 0 0 0 1.5.9l14-8.2a1 1 0 0 0 0-1.8l-14-8.2A1 1 0 0 0 1 1.8z"/></svg>Play the film, 1:30</span></button>
       </div>
@@ -319,6 +318,7 @@
     play.addEventListener('click', () => {
       play.hidden = true;
       video.controls = true;
+      video.load(); // without this the film can hang on an iPhone: where media waits for a tap, preload="none" outlives the press
       video.focus({ preventScroll: true });
       video.parentElement.scrollIntoView({ block: 'nearest' }); // the whole picture, if a part of it is outside the window
       video.play().catch(() => {}); // the controls are there if the browser refuses
