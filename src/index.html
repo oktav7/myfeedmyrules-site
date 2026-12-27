@@ -168,6 +168,8 @@
       <p class="lede">Our film. Press play, if this is what you came for. Nothing plays after it.</p>
       <div class="screen">
         <video id="video" controls playsinline preload="none" width="2560" height="1440" poster="/film/still.jpg" aria-label="What did you come for? A film of a minute and a half">
+          <!-- Phones, upright or sideways: a light film that also starts on a slow connection. The large one needs 4 Mbit/s before it starts at all. -->
+          <source media="(max-width: 600px), (max-height: 500px)" src="/film/what-did-you-come-for-phone.mp4" type="video/mp4">
           <source src="/film/what-did-you-come-for.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0, mp4a.40.2"'>
           <source src="/film/what-did-you-come-for-1080.mp4" type="video/mp4">
           <track kind="captions" src="/film/captions.vtt" srclang="en" label="English">
